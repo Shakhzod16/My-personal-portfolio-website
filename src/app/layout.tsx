@@ -20,7 +20,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://shahzod-portfolio.vercel.app"),
+  metadataBase: new URL("https://my-personal-portfolio-website-sand.vercel.app"),
   icons: { icon: "/favicon.ico", shortcut: "/favicon.ico" },
   title: "Shahzod Qosimov — Portfolio",
   description:
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     description:
       "Modern portfolio covering React, Next.js, Tailwind CSS, localization, design systems.",
     type: "website",
-    url: "https://shahzod-portfolio.vercel.app",
+    url: "https://my-personal-portfolio-website-sand.vercel.app",
     siteName: "Shahzod Qosimov",
   },
   twitter: {
