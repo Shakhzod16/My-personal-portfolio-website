@@ -1,0 +1,64 @@
+{
+  "nav": {
+    "home": "Bosh sahifa",
+    "about": "Men haqimda",
+    "skills": "Ko'nikmalar",
+    "projects": "Loyihalar",
+    "contact": "Aloqa"
+  },
+  "hero": {
+    "greeting": "Salom! Men",
+    "badge": "Ishga tayyor 🟢",
+    "bio": "Zamonaviy veb ilovalar yaratuvchi frontend dasturchi",
+    "cta_projects": "Loyihalarni ko'rish",
+    "cta_cv": "CV Yuklab olish",
+    "scroll_down": "Pastga aylantiring"
+  },
+  "about": {
+    "title": "Men haqimda",
+    "p1": "Men Shahzod Qosimov — O'zbekistonlik frontend dasturchiman. Zamonaviy va foydalanuvchiga qulay veb saytlar yaratishga ixtisoslashganman.",
+    "p2": "HTML, CSS, JavaScript va React texnologiyalari bilan ishlash tajribam bor. Next.js va TypeScript bo'yicha faol o'rganib bormoqdaman.",
+    "p3": "Har bir loyihada nafaqat ishlashi, balki dizayni ham mukammal bo'lishiga harakat qilaman.",
+    "stat1": "Yil tajriba",
+    "stat2": "Loyihalar",
+    "stat3": "Texnologiyalar"
+  },
+  "skills": {
+    "title": "Ko'nikmalarim",
+    "subtitle": "Men ishlagan texnologiyalar",
+    "tools": "Ishchi vositalar"
+  },
+  "projects": {
+    "title": "Loyihalarim",
+    "subtitle": "Men yaratgan ba'zi ishlar",
+    "filter_all": "Barchasi",
+    "view_code": "Kod",
+    "view_demo": "Demo",
+    "empty": "Tanlangan filtr bo‘yicha loyihalar yo‘q."
+  },
+  "contact": {
+    "title": "Bog'laning",
+    "subtitle": "Hamkorlik yoki savol bo'lsa, menga yozing"
+  },
+  "footer": {
+    "description": "Frontend dasturchi va UI/UX ishqibozi. Chiroyli va funksional veb ilovalar yarataman.",
+    "pages_title": "Sahifalar",
+    "contact_title": "Aloqa",
+    "link_about": "Men haqimda",
+    "link_skills": "Ko'nikmalar",
+    "link_projects": "Loyihalar",
+    "link_contact": "Aloqa",
+    "link_cv": "CV yuklash",
+    "copyright": "© 2026 Shahzod Qosimov. Barcha huquqlar himoyalangan."
+  },
+  "cv": {
+    "profile_title": "Profil",
+    "skills_title": "Ko'nikmalar",
+    "achievements_title": "Yutuqlar",
+    "projects_title": "Loyihalar",
+    "contact_title": "Aloqa",
+    "download_pdf": "↓ PDF yuklash",
+    "back_button": "← Ortga",
+    "job_status": "Ish holati"
+  }
+}

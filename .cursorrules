@@ -1,0 +1,8 @@
+# Portfolio workspace rules
+
+- Maintain Next.js 14 App Router with TypeScript strict mode (no implicit any).
+- Use next-intl for `/uz`, `/ru`, `/en`; default locale Uzbek.
+- Styling mixes Tailwind with CSS variables from `globals.css`.
+- Sections are client components with Framer Motion animations.
+- Keep theme toggle default dark using `next-themes` persisted via storage key `shahzod-portfolio-theme`.
+- When adding sections, localize copy through JSON files located in `src/i18n/locales`.

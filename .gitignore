@@ -1,0 +1,25 @@
+# dependencies
+/node_modules/
+
+# builds
+/.next/
+/out/
+/coverage/
+
+# env files
+.env*
+!.env.example
+
+# logs
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# tooling / editors
+.idea/
+.vercel/
+
+# OS cruft
+Thumbs.db
+.DS_Store

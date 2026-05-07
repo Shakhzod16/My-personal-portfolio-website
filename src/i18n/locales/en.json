@@ -1,0 +1,64 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "hero": {
+    "greeting": "Hi there! I'm",
+    "badge": "Open to work 🟢",
+    "bio": "Frontend developer crafting modern & beautiful web experiences",
+    "cta_projects": "View Projects",
+    "cta_cv": "Download CV",
+    "scroll_down": "Scroll down"
+  },
+  "about": {
+    "title": "About Me",
+    "p1": "I'm Shahzod Qosimov, a frontend developer from Uzbekistan passionate about creating modern, user-friendly websites.",
+    "p2": "I have experience with HTML, CSS, JavaScript and React. Currently advancing my skills in Next.js and TypeScript.",
+    "p3": "In every project I aim for perfection in both functionality and design.",
+    "stat1": "Years Coding",
+    "stat2": "Projects",
+    "stat3": "Technologies"
+  },
+  "skills": {
+    "title": "My Skills",
+    "subtitle": "Technologies I work with",
+    "tools": "Tools & Software"
+  },
+  "projects": {
+    "title": "My Projects",
+    "subtitle": "Some of my recent work",
+    "filter_all": "All",
+    "view_code": "Code",
+    "view_demo": "Demo",
+    "empty": "No projects match this filter."
+  },
+  "contact": {
+    "title": "Get In Touch",
+    "subtitle": "Write to me for collaboration or any questions"
+  },
+  "footer": {
+    "description": "Frontend developer. Passionate about beautiful and functional web apps.",
+    "pages_title": "Pages",
+    "contact_title": "Contact",
+    "link_about": "About",
+    "link_skills": "Skills",
+    "link_projects": "Projects",
+    "link_contact": "Contact",
+    "link_cv": "Download CV",
+    "copyright": "© 2026 Shahzod Qosimov. All rights reserved."
+  },
+  "cv": {
+    "profile_title": "Profile",
+    "skills_title": "Skills",
+    "achievements_title": "Achievements",
+    "projects_title": "Projects",
+    "contact_title": "Contact",
+    "download_pdf": "↓ Download PDF",
+    "back_button": "← Back",
+    "job_status": "Job Status"
+  }
+}
