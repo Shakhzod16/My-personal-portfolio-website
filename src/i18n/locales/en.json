@@ -32,8 +32,20 @@
     "title": "My Projects",
     "subtitle": "Some of my recent work",
     "filter_all": "All",
+    "filter_react": "React",
+    "filter_next": "Next.js",
+    "filter_python": "Python",
+    "filter_uiux": "UI/UX",
     "view_code": "Code",
     "view_demo": "Demo",
+    "loading": "Loading…",
+    "items": {
+      "1": { "title": "E-Commerce App" },
+      "2": { "title": "Weather Dashboard" },
+      "3": { "title": "Portfolio Design" },
+      "4": { "title": "Task Manager" },
+      "5": { "title": "Blog Platform" }
+    },
     "empty": "No projects match this filter."
   },
   "contact": {

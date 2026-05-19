@@ -3,9 +3,10 @@
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import { useParams } from "next/navigation";
 import { Globe } from "lucide-react";
+import { useTransition } from "react";
 import type { Locale } from "@/types";
 import { locales } from "@/i18n/config";
-import { Link, usePathname } from "@/i18n/routing";
+import { usePathname, useRouter } from "@/i18n/routing";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -21,8 +22,10 @@ function normalizeLocale(value: string | undefined): Locale {
 
 export function LanguageSwitcher() {
   const pathname = usePathname();
+  const router = useRouter();
   const params = useParams<{ locale?: string }>();
   const locale = normalizeLocale(params?.locale);
+  const [isPending, startTransition] = useTransition();
 
   return (
     <DropdownMenuPrimitive.Root modal={false}>
@@ -32,6 +35,7 @@ export function LanguageSwitcher() {
           variant="outline"
           className="gap-2 border-[var(--border)] bg-transparent px-3"
           aria-label="Change language"
+          disabled={isPending}
         >
           <Globe className="size-4" />
           <span className="uppercase">{locale}</span>
@@ -48,11 +52,19 @@ export function LanguageSwitcher() {
           {locales.map((code) => {
             const active = code === locale;
             return (
-              <DropdownMenuPrimitive.Item key={code} asChild>
-                <Link
-                  href={pathname}
-                  locale={code}
-                  scroll={false}
+              <DropdownMenuPrimitive.Item
+                key={code}
+                onSelect={(event) => {
+                  event.preventDefault();
+                  if (active) return;
+                  startTransition(() => {
+                    router.replace(pathname, { locale: code });
+                  });
+                }}
+                className="outline-none"
+              >
+                <button
+                  type="button"
                   className={cn(
                     "flex w-full cursor-pointer select-none items-center justify-between rounded-md px-3 py-2 text-sm outline-none",
                     active
@@ -67,7 +79,7 @@ export function LanguageSwitcher() {
                   {active ? (
                     <span className="text-xs text-accent">●</span>
                   ) : null}
-                </Link>
+                </button>
               </DropdownMenuPrimitive.Item>
             );
           })}

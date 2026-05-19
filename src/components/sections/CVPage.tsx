@@ -3,10 +3,10 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 
+import { useRouter } from "@/i18n/routing";
 import type { Locale } from "@/types";
 
 const QRCode = dynamic(() => import("qrcode.react").then((m) => m.QRCodeSVG), {
@@ -90,9 +90,9 @@ export function CVPage({ locale }: Props) {
           <select
             aria-label="Language switcher"
             value={activeLocale}
-            onChange={(event) =>
-              router.push(`/${event.target.value as Locale}/cv`)
-            }
+            onChange={(event) => {
+              router.replace("/cv", { locale: event.target.value as Locale });
+            }}
             className="rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700"
           >
             {LOCALES.map((item) => (

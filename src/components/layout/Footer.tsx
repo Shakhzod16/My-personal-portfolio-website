@@ -42,7 +42,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
           <div>
             <div className="mb-4 flex items-center gap-2">
-              <Heart className="size-5 text-[#14b8a6]" fill="currentColor" />
+              <Heart className="size-5 text-[var(--accent-olive)]" fill="currentColor" />
               <span className="font-grotesk text-lg font-semibold">{PERSONAL.name}</span>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-[var(--text-muted)]">
@@ -83,7 +83,7 @@ export function Footer() {
                 const Icon = item.icon;
                 return (
                   <li key={item.value} className="flex items-center gap-2">
-                    <Icon className="size-4 text-[#14b8a6]" />
+                    <Icon className="size-4 text-[var(--accent-olive)]" />
                     <span>{item.value}</span>
                   </li>
                 );

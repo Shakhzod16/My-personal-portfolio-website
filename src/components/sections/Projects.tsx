@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   CheckSquare,
   Cloud,
@@ -17,7 +17,6 @@ import { Badge } from "@/components/ui/badge";
 import type { Locale, Project } from "@/types";
 import { PROJECTS } from "@/data/projects";
 import { cn } from "@/lib/utils";
-import { useParams } from "next/navigation";
 
 const FILTERS = ["All", "React", "Next.js", "Python", "UI/UX"] as const;
 
@@ -54,10 +53,10 @@ function Projects() {
   const filterLabels = useMemo(
     () => ({
       All: t("filter_all"),
-      React: "React",
-      "Next.js": "Next.js",
-      Python: "Python",
-      "UI/UX": "UI/UX",
+      React: t("filter_react"),
+      "Next.js": t("filter_next"),
+      Python: t("filter_python"),
+      "UI/UX": t("filter_uiux"),
     }),
     [t],
   );
@@ -155,22 +154,20 @@ function Projects() {
 export default Projects;
 
 export function ProjectsSectionLoader() {
+  const t = useTranslations("projects");
+
   return (
     <div className="flex min-h-[200px] items-center justify-center text-[var(--text-muted)]">
-      Loading portfolio…
+      {t("loading")}
     </div>
   );
 }
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const params = useParams<{ locale?: Locale }>();
+  const t = useTranslations("projects");
+  const locale = useLocale() as Locale;
 
-  const locale: Locale =
-    params?.locale === "ru" || params?.locale === "en"
-      ? params.locale
-      : "uz";
-
-  const icon = getProjectIcon(project.title);
+  const icon = getProjectIcon(project.id);
 
   return (
     <motion.article
@@ -230,7 +227,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
         <div>
           <h3 className="mb-1.5 text-[16px] font-semibold tracking-tight text-[var(--text-primary)]">
-            {project.title}
+            {t(`items.${project.id}.title`)}
           </h3>
           <p className="mb-4 line-clamp-2 text-[13px] leading-relaxed text-[var(--text-muted)]">
             {project.description[locale]}
@@ -245,9 +242,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${project.title} GitHub`}
+                aria-label={`${t(`items.${project.id}.title`)} ${t("view_code")}`}
               >
-                GitHub
+                {t("view_code")}
                 <ExternalLink className="size-[13px]" />
               </a>
             ) : null}
@@ -257,9 +254,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${project.title} Demo`}
+                aria-label={`${t(`items.${project.id}.title`)} ${t("view_demo")}`}
               >
-                Demo
+                {t("view_demo")}
                 <ExternalLink className="size-[13px]" />
               </a>
             ) : null}
@@ -270,11 +267,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   );
 }
 
-function getProjectIcon(title: string) {
+function getProjectIcon(projectId: number) {
   const className = "size-9 text-white";
-  if (title === "E-Commerce App") return <ShoppingCart className={className} />;
-  if (title === "Weather Dashboard") return <Cloud className={className} />;
-  if (title === "Portfolio Design") return <Palette className={className} />;
-  if (title === "Task Manager") return <CheckSquare className={className} />;
+  if (projectId === 1) return <ShoppingCart className={className} />;
+  if (projectId === 2) return <Cloud className={className} />;
+  if (projectId === 3) return <Palette className={className} />;
+  if (projectId === 4) return <CheckSquare className={className} />;
   return <PenTool className={className} />;
 }
